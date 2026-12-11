@@ -1,0 +1,8 @@
+{
+  "name": "Gunner",
+  "description": "بازی اکشن دوبعدی با دوربین از بالا در زمین بی‌نهایت، شمشیرزن با ضربه جهت‌دار و دشمنان متنوع.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

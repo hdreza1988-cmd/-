@@ -1,0 +1,23 @@
+appId: com.boundless.swordsman
+productName: BoundlessSwordsman
+copyright: Boundless Swordsman
+directories:
+  output: release
+files:
+  - dist/**/*
+  - electron/**/*
+  - package.json
+win:
+  target:
+    - target: portable
+      arch:
+        - x64
+    - target: nsis
+      arch:
+        - x64
+portable:
+  artifactName: BoundlessSwordsman-Portable.exe
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+  artifactName: BoundlessSwordsman-Setup.exe

@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Gunner</string>
+    <string name="title_activity_main">Gunner</string>
+    <string name="package_name">com.boundless.swordsman</string>
+    <string name="custom_url_scheme">com.boundless.swordsman</string>
+</resources>

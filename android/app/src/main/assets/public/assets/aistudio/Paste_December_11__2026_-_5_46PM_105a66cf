@@ -1,0 +1,2109 @@
+GAME DESIGN DOCUMENT
+
+VERSION 3.0 – ENGLISH VERSION
+
+Working Project Title
+
+Final game title to be selected later.
+
+PART ONE: GAME OVERVIEW AND VISION
+
+1. General Description
+
+The project aims to create a high-quality 2D military action and survival shooter featuring an endless procedurally generated world, hybrid combat mechanics, diverse enemies, advanced weapons, upgradeable military equipment, a multi-currency economy, hidden exploration areas, rare loot, and global player competition.
+
+The player controls a professional military soldier who fights different enemy groups across various combat environments.
+
+As the player progresses, they acquire new weapons and equipment, collect resources, discover hidden ruins, unlock rare treasures, and improve their character's abilities.
+
+The game should provide long-term motivation through combat, exploration, equipment collection, character progression, crafting, and competition with other players.
+
+Core Game Specifications
+
+Genre: Military Action, Shooter, Survival.
+
+Structure: Progressive stage-based gameplay.
+
+Dimension: Two-dimensional.
+
+Camera: Top-down with a slightly angled perspective.
+
+Graphics: High-detail, realistic, professional visual style.
+
+Main Character: Upgradeable military soldier.
+
+Combat: Automatic targeting and manual shooting.
+
+World: Infinite procedurally generated environment.
+
+Progression: Weapons, armor, equipment, abilities, and upgrades.
+
+Platforms: Windows, Android, iOS, and supported platforms.
+
+Online Features: User accounts, cloud saves, missions, and global leaderboards.
+
+Overall Vision
+
+Create a game combining fast-paced combat, endless exploration, rare item collection, permanent character progression, and worldwide competition.
+
+PART TWO: WORLD AND ENVIRONMENT DESIGN
+
+2. Infinite World
+
+The game world must be practically endless, allowing players to explore continuously without reaching a final map boundary.
+
+This will be achieved through procedural world generation.
+
+Chunk-Based World Generation
+
+The world is divided into smaller independent sections called chunks.
+
+System behavior:
+
+The player enters the world.
+
+Nearby chunks are loaded.
+
+New chunks are generated as the player moves.
+
+Distant chunks are unloaded from memory.
+
+Important information about discovered areas, opened ruins, and collected items is preserved.
+
+Previously visited areas can be restored using their saved state.
+
+Generated environments must maintain valid movement paths, collision boundaries, and obstacle placement.
+
+World Biomes
+
+The world contains several distinct geographical regions.
+
+Military Forest
+
+Dense vegetation and trees.
+
+Ambush enemies.
+
+Abandoned military outposts.
+
+Narrow paths and natural obstacles.
+
+Abandoned City
+
+Destroyed buildings.
+
+Streets and alleys.
+
+Abandoned military vehicles.
+
+Ruined residential and commercial areas.
+
+Military Base
+
+Military equipment.
+
+Ammunition storage.
+
+Military buildings.
+
+Armed and powerful enemy groups.
+
+Industrial Zone
+
+Factories.
+
+Storage tanks.
+
+Heavy machinery.
+
+Large environmental obstacles.
+
+Desert
+
+Open terrain.
+
+Limited natural cover.
+
+Long-range enemies.
+
+Hidden military installations.
+
+Restricted Zone
+
+Extremely powerful enemies.
+
+Rare ruins.
+
+Specialized equipment.
+
+High-value treasures.
+
+Environmental Diversity
+
+Each biome must have its own visual identity, lighting, obstacles, enemy types, colors, and environmental characteristics.
+
+Biomes should not differ only through changes in ground color.
+
+World State Persistence
+
+The world generation system must support deterministic reconstruction.
+
+Important locations, opened ruins, collected treasures, and discovered landmarks must remain consistent when the player revisits an area.
+
+3. Camera System
+
+The camera uses a top-down perspective with a slight viewing angle.
+
+Features:
+
+Smooth and continuous player tracking.
+
+Stable camera movement.
+
+Appropriate environmental visibility.
+
+Camera adjustments for different aspect ratios.
+
+No image stretching or distortion.
+
+Clear visibility of nearby enemies.
+
+Suitable visibility during large battles.
+
+Full compatibility with the endless world.
+
+The visible area may adapt to the display aspect ratio, but core gameplay mechanics, enemies, and content must remain consistent across platforms.
+
+4. Graphics and Visual Standards
+
+The game must maintain a high visual quality.
+
+Graphics Requirements
+
+Detailed 2D character artwork.
+
+Smooth and natural animations.
+
+Realistic military environments.
+
+Appropriate lighting and shadows.
+
+Weapon firing effects.
+
+Bullet impact effects.
+
+Damage effects.
+
+Enemy death effects.
+
+Detailed weapon and equipment designs.
+
+Weather effects.
+
+Proper depth and environmental layering.
+
+Character Animations
+
+Idle.
+
+Walking and running.
+
+Rotation and aiming.
+
+Shooting.
+
+Reloading.
+
+Taking damage.
+
+Death.
+
+Special ability animations.
+
+All character animations must be compatible with the equipped weapon and equipment.
+
+PART THREE: PLAYER CHARACTER AND CONTROLS
+
+5. Main Character
+
+The main character is a professional military soldier operating across different combat environments.
+
+Features:
+
+Movement in all directions.
+
+Automatic rotation toward a valid enemy.
+
+Automatic aiming.
+
+Manual shooting.
+
+Support for multiple weapons.
+
+Equipment customization.
+
+Character upgrades.
+
+Damage and death states.
+
+Special abilities.
+
+The character's appearance must visually reflect the equipped equipment.
+
+6. Windows Controls
+
+Movement
+
+Movement using standard directional keys or WASD.
+
+Keyboard support.
+
+Shooting
+
+Shooting using the mouse button.
+
+Holding the button continues firing.
+
+Releasing the button stops firing.
+
+Targeting
+
+Target selection and aiming remain automatic.
+
+Manual aiming is not required.
+
+Controller Support
+
+Controller support may be added as an expandable feature.
+
+7. Mobile Control System
+
+The mobile control system must be simple, configurable, and comfortable for simultaneous two-handed gameplay.
+
+Mode One: Virtual Joystick and Fire Button
+
+Default layout:
+
+Left side: Virtual joystick for movement.
+
+Right side: Fire button.
+
+The player must be able to move and shoot simultaneously.
+
+Mode Two: Customizable Controls
+
+The settings menu must allow players to:
+
+Reposition the virtual joystick.
+
+Reposition the fire button.
+
+Change button sizes.
+
+Adjust button opacity.
+
+Adjust touch areas.
+
+Swap button positions.
+
+Mode Three: Touch-to-Move Without a Visible Joystick
+
+In this mode, the virtual joystick is hidden.
+
+Rules:
+
+The player controls movement by touching and dragging a finger anywhere in the available gameplay area.
+
+The character moves according to the drag direction.
+
+The fire button remains visible.
+
+The player can move using one finger while shooting with another.
+
+The fire button and other interface elements are excluded from movement input.
+
+Movement sensitivity and response can be configured.
+
+General Mobile Control Requirements
+
+Multi-touch support.
+
+No conflicts between simultaneous touch inputs.
+
+Customizable control layouts.
+
+Compatibility with different screen sizes.
+
+Option to restore default controls.
+
+PART FOUR: COMBAT SYSTEM
+
+8. Automatic Targeting and Manual Shooting
+
+The combat system combines two mechanics:
+
+Automatic targeting and manual shooting.
+
+Targeting Workflow
+
+Detect all living enemies.
+
+Exclude enemies outside the weapon's effective range.
+
+Exclude enemies whose firing paths are blocked.
+
+Select the nearest valid enemy.
+
+Rotate the character and weapon toward the target.
+
+The player manually holds the fire button to shoot.
+
+Releasing the fire button stops shooting.
+
+Select another valid enemy when the current target becomes invalid or is eliminated.
+
+Target Lock
+
+The selected target should remain active while it is valid.
+
+This prevents constant target switching during crowded combat situations.
+
+Target Priority Modes
+
+Players can select one of three targeting modes:
+
+Nearest Enemy
+
+Select the closest valid enemy.
+
+Strongest Enemy
+
+Select the enemy with the highest strength and defensive capabilities.
+
+Highest Threat
+
+Prioritize the enemy posing the greatest threat to the player.
+
+The default mode is Nearest Enemy.
+
+Shooting Rules
+
+Shooting occurs only while the fire button is held.
+
+Weapon fire rate must be respected.
+
+Shooting is disabled during reloading.
+
+Holding the fire button enables continuous firing.
+
+The character must not shoot aimlessly when no valid target exists.
+
+9. Weapon System
+
+The player starts with a basic weapon.
+
+Starting Weapon
+
+Magazine capacity: 5 bullets.
+
+Limited damage.
+
+Defined fire rate.
+
+Defined reload time.
+
+Unlimited reserve ammunition in the initial version.
+
+Upgradeable and replaceable.
+
+Weapon Categories
+
+Assault Rifles.
+
+Submachine Guns.
+
+Shotguns.
+
+Sniper Rifles.
+
+Light Machine Guns.
+
+Additional expandable weapon categories.
+
+Weapon Attributes
+
+Every weapon has independent characteristics:
+
+Damage.
+
+Fire Rate.
+
+Magazine Capacity.
+
+Reload Time.
+
+Accuracy.
+
+Effective Range.
+
+Critical Hit Chance.
+
+Special Ability.
+
+Upgrade Level.
+
+Rarity.
+
+Weapons must have meaningful differences in both appearance and gameplay behavior.
+
+Weapon Upgrades
+
+Players use Coins to:
+
+Increase damage.
+
+Increase fire rate.
+
+Increase magazine capacity.
+
+Reduce reload time.
+
+Improve accuracy.
+
+Unlock special abilities.
+
+Weapon Effects
+
+Muzzle flash.
+
+Gun recoil.
+
+Bullet trails.
+
+Bullet impact effects.
+
+Shell ejection.
+
+Reload animations.
+
+Unique weapon sounds.
+
+10. Ammunition and Reload System
+
+Each weapon has its own magazine and ammunition configuration.
+
+Rules:
+
+Magazine capacity is weapon-specific.
+
+Reload begins automatically when the magazine is empty.
+
+The player can continue moving while reloading.
+
+Shooting is disabled during reload.
+
+Each weapon has a dedicated reload animation.
+
+A reload progress bar appears below the character.
+
+Remaining magazine ammunition is visible in the interface.
+
+Weapon upgrades may increase magazine capacity and reload speed.
+
+Reserve ammunition is unlimited in the initial version.
+
+PART FIVE: ENEMIES AND STAGES
+
+11. Enemy System
+
+Enemies must have different appearances, behaviors, strengths, and AI systems.
+
+Enemy Categories
+
+Normal Enemy
+
+Basic health and damage.
+
+Fast Enemy
+
+High movement speed.
+
+Lower defensive strength.
+
+Heavy Enemy
+
+High health and resistance.
+
+Lower movement speed.
+
+Ranged Enemy
+
+Attacks from a distance.
+
+Special Enemy
+
+Unique abilities and behavior.
+
+Elite Enemy
+
+Higher strength.
+
+Better rewards.
+
+Chance to carry rare keys.
+
+Enemy Attributes
+
+Health.
+
+Damage.
+
+Movement Speed.
+
+Attack Speed.
+
+Attack Range.
+
+Armor.
+
+Detection Range.
+
+AI Behavior.
+
+Reward Value.
+
+Enemy AI Behavior
+
+Detect the player.
+
+Move toward the player.
+
+Attack at appropriate distances.
+
+Navigate around obstacles.
+
+React to damage.
+
+Use special abilities.
+
+Die and leave the environment.
+
+12. Boss System
+
+Boss enemies appear in selected stages.
+
+Features:
+
+High health.
+
+High damage.
+
+Unique visual design.
+
+Dedicated animations.
+
+Multiple attack patterns.
+
+Special abilities.
+
+Valuable rewards.
+
+Boss Encounter Structure
+
+Boss introduction.
+
+Dedicated health bar.
+
+Multiple attack patterns.
+
+Behavior changes under specific conditions.
+
+Boss defeat.
+
+Rewards and results screen.
+
+A Boss must offer a distinct combat challenge rather than simply being a larger version of a normal enemy.
+
+13. Stage and Timer System
+
+The game consists of consecutive stages.
+
+Each stage includes:
+
+A generated environment.
+
+A defined number of mission enemies.
+
+Enemy waves.
+
+Special enemies.
+
+A specific objective.
+
+A main Boss.
+
+A time limit.
+
+Stage rewards.
+
+Recommended Time Limits
+
+Stage Type
+
+Time Limit
+
+Early Stages
+
+5–6 minutes
+
+Standard Stages
+
+7–8 minutes
+
+Difficult Stages
+
+8 minutes
+
+Special Boss Stages
+
+8–10 minutes
+
+The recommended standard time limit for a stage containing a Boss is 8 minutes.
+
+Example of an Eight-Minute Stage
+
+First section: Initial enemy wave.
+
+Second section: Main enemy waves and special enemies.
+
+Final section: Boss encounter.
+
+The Boss enters the battlefield after the designated enemy waves have been completed.
+
+Victory Conditions
+
+All designated mission enemies must be eliminated.
+
+The Boss must be defeated.
+
+The player must complete the mission before the timer expires.
+
+The stage is completed when all required objectives are fulfilled.
+
+Failure Conditions
+
+Timer reaches zero.
+
+Player health reaches zero.
+
+Main objective remains incomplete.
+
+Speed Bonus
+
+Players who complete stages faster receive additional rewards.
+
+Remaining time may contribute to the final score.
+
+Infinite World and Timed Missions Compatibility
+
+The world remains endless, but each stage takes place within a defined operational sector of the generated world.
+
+Only enemies assigned to the active mission count toward its main objective.
+
+Ambient enemies and optional world events must not create an unlimited number of mandatory mission enemies.
+
+PART SIX: EXPLORATION AND HIDDEN RUINS
+
+14. Hidden Ruins and Locked Areas
+
+Ruins and abandoned structures are distributed throughout the world.
+
+Some locations contain locked doors that require specific keys.
+
+Hidden Location Types
+
+Military shelters.
+
+Weapon storage facilities.
+
+Hidden vaults.
+
+Classified military bases.
+
+Abandoned installations.
+
+Special structures within restricted areas.
+
+Possible Rewards
+
+Rare weapons.
+
+Legendary equipment.
+
+Exclusive equipment set pieces.
+
+Equipment blueprints.
+
+Rare upgrade materials.
+
+Special ability items.
+
+Valuable resources.
+
+Some equipment must only be obtainable through these locations.
+
+15. Rare Key System
+
+Keys are obtained from specific enemy types.
+
+Key-Carrying Enemies
+
+Normal enemies generally do not carry keys.
+
+Elite enemies have a chance to drop keys.
+
+Key Carrier enemies have a recognizable visual appearance.
+
+Selected Bosses may provide special keys or guaranteed key rewards.
+
+Key Rarity
+
+Keys must be difficult to obtain, but the system must avoid excessive randomness that prevents players from receiving meaningful rewards for long periods.
+
+A guaranteed reward mechanism must be implemented after a defined number of unsuccessful attempts.
+
+Key Categories
+
+Shelter Key.
+
+Weapon Storage Key.
+
+Vault Key.
+
+Classified Facility Key.
+
+Each key type corresponds to a specific location or treasure tier.
+
+Ruin Reward Rules
+
+Opening a locked door consumes its key.
+
+Every ruin provides at least one valuable reward.
+
+Rare bonus items may be obtained.
+
+Some exclusive equipment is available only through ruins.
+
+Opened ruins and their states are saved.
+
+16. Dynamic World Events
+
+Optional dynamic events can occur throughout the generated world.
+
+Examples:
+
+Military supply drop.
+
+Sudden enemy attack.
+
+Discovery of an abandoned base.
+
+Military convoy encounter.
+
+Rescue request from survivors.
+
+Discovery of an equipment warehouse.
+
+Special enemy encounter.
+
+Limited-time environmental events.
+
+Players receive rewards for completing these events.
+
+Optional events must not interfere with the completion of the main mission.
+
+17. Mini Map and Mission Compass
+
+A mini map is available in the game interface.
+
+Displayed information:
+
+Player position.
+
+Movement direction.
+
+Mission objective.
+
+Detected important enemies.
+
+Discovered locations.
+
+Important areas and military bases.
+
+Active world events.
+
+Hidden ruins must not be fully revealed before discovery.
+
+A mission compass also indicates the direction of the primary objective.
+
+18. Weather System
+
+Different environmental weather conditions are available:
+
+Rain.
+
+Snow.
+
+Fog.
+
+Storm.
+
+Night.
+
+Dust and sandstorms.
+
+Each condition must have dedicated visual effects.
+
+If weather conditions affect gameplay, their impact must be clearly defined and balanced.
+
+PART SEVEN: EQUIPMENT AND CHARACTER PROGRESSION
+
+19. Military Equipment System
+
+The player has five independent equipment slots:
+
+Helmet.
+
+Vest.
+
+Pants.
+
+Gloves.
+
+Boots.
+
+Helmet Attributes
+
+Resistance.
+
+Protection against selected damage types.
+
+Detection capabilities.
+
+Additional defensive attributes.
+
+Vest Attributes
+
+Armor.
+
+Damage Reduction.
+
+Maximum Health.
+
+Resistance.
+
+Pants Attributes
+
+Maximum Health.
+
+Damage Resistance.
+
+Agility.
+
+Movement improvements or other mobility attributes.
+
+Gloves Attributes
+
+Reload Speed.
+
+Weapon Handling.
+
+Accuracy.
+
+Combat-related attributes.
+
+Boots Attributes
+
+Movement Speed.
+
+Agility.
+
+Movement Acceleration.
+
+Mobility abilities.
+
+Equipment Properties
+
+Each item contains:
+
+Unique name.
+
+Visual appearance.
+
+Rarity.
+
+Upgrade Level.
+
+Primary Stat.
+
+Secondary Stat.
+
+Purchase Cost.
+
+Upgrade Cost.
+
+Overall Power Rating.
+
+Suggested rarity tiers:
+
+Common.
+
+Uncommon.
+
+Rare.
+
+Epic.
+
+Legendary.
+
+Mythic.
+
+The player's appearance changes according to the equipped items.
+
+20. Equipment Set Bonus System
+
+Equipment pieces may belong to dedicated sets.
+
+Each set contains five pieces.
+
+Set Bonus Thresholds
+
+Matching Pieces
+
+Reward
+
+2 Pieces
+
+Initial Bonus
+
+3 Pieces
+
+Medium Bonus
+
+4 Pieces
+
+Advanced Bonus
+
+5 Pieces
+
+Full Special Ability
+
+Suggested Equipment Sets
+
+Assault Set
+
+Increased damage.
+
+Increased fire rate.
+
+Increased critical hit chance.
+
+Special offensive ability.
+
+Recon Set
+
+Increased movement speed.
+
+Improved accuracy.
+
+Better enemy detection.
+
+Special mobility ability.
+
+Heavy Armor Set
+
+Increased resistance.
+
+Increased health.
+
+Reduced incoming damage.
+
+Special defensive ability.
+
+Each set must encourage a different playstyle.
+
+Mixing pieces from different sets is allowed, but set bonuses are calculated according to the number of matching equipped pieces.
+
+21. Equipment Comparison System
+
+Before replacing an equipment item, the player must be able to see its complete impact.
+
+Comparison Attributes
+
+Health.
+
+Armor.
+
+Damage.
+
+Movement Speed.
+
+Fire Rate.
+
+Reload Time.
+
+Accuracy.
+
+Special attributes.
+
+Equipment Set Bonuses.
+
+Change Indicators
+
+Increased attributes are displayed with positive indicators.
+
+Decreased attributes are displayed with negative indicators.
+
+Unchanged attributes remain clearly identifiable.
+
+Set Bonus Calculation
+
+The comparison system must not evaluate only the new equipment item.
+
+It must also calculate the effects of activating or deactivating set bonuses.
+
+The player must be able to preview the final character statistics before confirming the replacement.
+
+22. Equipment Storage and Inventory
+
+A dedicated section stores all player equipment.
+
+Features:
+
+Equipped items.
+
+Unequipped items.
+
+Duplicate items.
+
+Type-based filtering.
+
+Rarity filtering.
+
+Power filtering.
+
+Equipment comparison.
+
+Item locking.
+
+Fusion selection.
+
+Conversion of unused items into crafting materials.
+
+Equipped or locked items must never be consumed without player confirmation.
+
+23. Equipment Fusion System
+
+Duplicate equipment can be used to create stronger equipment.
+
+Fusion Rules
+
+Combine three copies of the same base item.
+
+Input items must have matching type and rarity.
+
+Produce an upgraded version of the same base item.
+
+Increase the item's grade or level.
+
+Generate the new secondary attribute using controlled randomness.
+
+Guarantee that the output is not weaker than the consumed items.
+
+Allow preview and confirmation before consuming materials.
+
+No-Failure Fusion
+
+Fusion must never fail randomly.
+
+Players must be confident that consumed items produce an improved or at least equally powerful result.
+
+Non-matching Equipment
+
+Unused equipment may be converted into crafting materials.
+
+Crafting materials can be used for other equipment upgrades or production.
+
+24. Character Upgrade System
+
+Upgradeable attributes:
+
+Maximum Health.
+
+Attack Damage.
+
+Movement Speed.
+
+Fire Rate.
+
+Reload Speed.
+
+Magazine Capacity.
+
+Armor.
+
+Critical Hit Chance.
+
+Character upgrades use Coins.
+
+Each attribute must have defined levels, upgrade costs, and maximum limits.
+
+25. Special Character Abilities
+
+The player can use active abilities in addition to weapons.
+
+Two active ability slots are proposed.
+
+Suggested Abilities
+
+Grenade
+
+Explodes within a selected area.
+
+Combat Drone
+
+Attacks nearby enemies.
+
+Medkit
+
+Restores part of the player's health.
+
+Air Strike
+
+Deals heavy damage to a designated area.
+
+Adrenaline
+
+Temporarily increases movement speed or combat power.
+
+Rules
+
+Each ability has an individual cooldown.
+
+Players can unlock and upgrade abilities.
+
+Ability controls must remain simple and accessible.
+
+Abilities must not make the core combat system unnecessarily complicated.
+
+26. Temporary Stage Upgrades
+
+At selected progression points within a stage, players can choose one of three temporary upgrades.
+
+Examples:
+
+Increased damage until the stage ends.
+
+Increased fire rate.
+
+Restored health.
+
+Increased reload speed.
+
+Increased movement speed.
+
+These upgrades are temporary and disappear when the stage ends.
+
+Choices should vary between stages and encourage different strategies.
+
+PART EIGHT: ECONOMY AND REWARDS
+
+27. Three-Currency Economy
+
+The game contains three independent units:
+
+Gems
+
+Rare currency used for special purchases and packages.
+
+Coins
+
+General currency used for purchasing and upgrading weapons and equipment.
+
+Competitive Score
+
+A performance measurement used for records and leaderboards.
+
+Currency Rules
+
+Gems can be spent.
+
+Coins can be spent.
+
+Competitive Score cannot be spent.
+
+Store purchases must not directly generate competitive score.
+
+28. Gem Acquisition
+
+Gems must be significantly rarer than Coins.
+
+Possible sources:
+
+Special daily missions.
+
+Weekly missions.
+
+Monthly missions.
+
+Selected Boss encounters.
+
+Rare ruin exploration.
+
+Major achievements.
+
+Limited-time events.
+
+Special progression rewards.
+
+A guaranteed reward mechanism should prevent excessive bad luck.
+
+Powerful equipment must remain obtainable through gameplay without requiring real-money purchases.
+
+29. Coin Acquisition
+
+Coins can be obtained through:
+
+Killing enemies.
+
+Defeating special enemies.
+
+Defeating Bosses.
+
+Completing stages.
+
+Completing missions.
+
+World events.
+
+Selling or converting unused equipment.
+
+Coin rewards must be proportional to activity difficulty.
+
+30. Package Store
+
+A dedicated store allows players to purchase packages using Gems.
+
+Package Types
+
+Weapon Package
+
+Weapons.
+
+Upgrade resources.
+
+Weapon components.
+
+Equipment Package
+
+Armor and clothing.
+
+Equipment pieces.
+
+Upgrade materials.
+
+Elite Package
+
+Rare equipment.
+
+Special items.
+
+Coin Package
+
+A specified amount of Coins.
+
+Special Package
+
+Exclusive items.
+
+Military Set Package
+
+Multiple pieces belonging to a complete equipment set.
+
+Package Rules
+
+Guaranteed package contents must be disclosed.
+
+Randomized packages must display item probability information.
+
+Packages must provide meaningful value.
+
+Purchasing packages must not be the only path to high power.
+
+Special packages can be purchased with Gems.
+
+Gems can be exchanged for Coin packages.
+
+31. Competitive Score System
+
+Competitive Score is obtained through gameplay activities.
+
+Sources include:
+
+Killing enemies.
+
+Defeating special enemies.
+
+Defeating Bosses.
+
+Completing missions.
+
+Completing stages quickly.
+
+Completing special objectives.
+
+Competitive Score is used exclusively for records and leaderboards.
+
+Final score calculations must be validated by the server.
+
+PART NINE: MISSIONS AND EVENTS
+
+32. Daily Missions
+
+New missions are generated every day.
+
+Examples:
+
+Kill a specified number of enemies.
+
+Complete several stages.
+
+Defeat an Elite enemy.
+
+Deal a specified amount of damage.
+
+Collect Coins.
+
+Collect equipment.
+
+Rewards:
+
+Coins.
+
+Score.
+
+Limited Gems.
+
+Crafting materials.
+
+33. Weekly Missions
+
+Longer and more challenging objectives:
+
+Complete a specified number of stages.
+
+Defeat multiple Bosses.
+
+Open hidden ruins.
+
+Collect rare equipment.
+
+Complete daily missions.
+
+Rewards:
+
+Gems.
+
+Rare equipment.
+
+Upgrade materials.
+
+Exclusive rewards.
+
+34. Monthly Missions
+
+Large-scale long-term objectives:
+
+Complete multiple stages.
+
+Defeat special Bosses.
+
+Discover hidden areas.
+
+Open rare ruins.
+
+Upgrade weapons.
+
+Complete weekly mission groups.
+
+Completing the full monthly mission set grants an exclusive final reward.
+
+Common Mission Rules
+
+Mission progress must be visible.
+
+Rewards can be claimed after completion.
+
+Start and end times are controlled by the server.
+
+The player's local time is used to display remaining time.
+
+Missions are balanced according to player progression.
+
+Mission progress and reward claims are validated by the server.
+
+PART TEN: USER INTERFACE AND PLAYER EXPERIENCE
+
+35. Combat Interface
+
+Displayed information:
+
+Health Bar.
+
+Armor Bar.
+
+Stage Number.
+
+Stage Timer.
+
+Score.
+
+Gems.
+
+Coins.
+
+Remaining Enemies.
+
+Magazine Ammunition.
+
+Reserve Ammunition.
+
+Reload Progress.
+
+Mini Map.
+
+Special Ability Status.
+
+The interface must remain clean, professional, and readable.
+
+36. Store and Character Management
+
+The store includes separate sections:
+
+Weapon Store.
+
+Equipment Store.
+
+Upgrade Store.
+
+Package Store.
+
+Special Items.
+
+Character management includes:
+
+Player information.
+
+Active weapon.
+
+Equipped equipment.
+
+Active set.
+
+Overall character power.
+
+Inventory.
+
+Abilities.
+
+Progress statistics.
+
+37. Stage Results
+
+After successfully completing a stage, a results screen is displayed.
+
+Information includes:
+
+Completed stage.
+
+Completion time.
+
+Remaining time.
+
+Enemies killed.
+
+Special enemies defeated.
+
+Boss defeated.
+
+Damage dealt.
+
+Damage received.
+
+Score earned.
+
+Gems and Coins received.
+
+Speed bonus.
+
+New records.
+
+The player can proceed to the next stage or return to the store.
+
+PART ELEVEN: GLOBAL COMPETITION AND LEADERBOARDS
+
+38. Global Leaderboard System
+
+The game includes multiple independent leaderboards.
+
+Leaderboard One: Overall Player Score
+
+Criteria:
+
+Competitive stage performance.
+
+Mission scores.
+
+Challenge performance.
+
+This leaderboard may operate on a seasonal basis, while previous season records remain available.
+
+Leaderboard Two: Best Equipment
+
+Criteria:
+
+Helmet power.
+
+Vest power.
+
+Pants power.
+
+Gloves power.
+
+Boots power.
+
+Equipment set bonuses.
+
+Upgrade levels.
+
+Only currently equipped equipment contributes to the active equipment ranking.
+
+Leaderboard Three: Best Weapons
+
+Criteria:
+
+Weapon power.
+
+Upgrade level.
+
+Fire rate.
+
+Damage.
+
+Magazine capacity.
+
+Special abilities.
+
+Leaderboard Four: Highest Stage
+
+Criteria:
+
+Highest successfully completed stage.
+
+For players reaching the same stage, completion time and stage score may be used as secondary ranking criteria.
+
+Additional Leaderboards
+
+Boss Hunter
+
+Highest number of Bosses defeated.
+
+Speed Runner
+
+Fastest completion time for selected stages.
+
+Mission Master
+
+Highest number of completed missions.
+
+Explorer
+
+Highest number of discovered special areas and ruins.
+
+Ranking Separation
+
+Equipment power rankings and player performance rankings must remain separate.
+
+Equipment power alone must not determine overall competitive superiority.
+
+39. Public Player Profiles
+
+Selecting a player's name in a leaderboard opens their public profile.
+
+Displayed information:
+
+Player name.
+
+Profile picture or avatar.
+
+Player level.
+
+Global rank.
+
+Highest completed stage.
+
+Main weapon.
+
+Weapon power.
+
+Active equipment set.
+
+Overall equipment power.
+
+Enemies defeated.
+
+Bosses defeated.
+
+Major achievements.
+
+Seasonal records.
+
+Private information such as email addresses and login credentials must never be displayed.
+
+PART TWELVE: HEALTH, SAVING, AND ACCOUNTS
+
+40. Health and Damage System
+
+The player and all enemies have independent health systems.
+
+Player Attributes
+
+Maximum Health.
+
+Current Health.
+
+Armor.
+
+Damage Reduction.
+
+Healing.
+
+Enemy Attributes
+
+Independent Health.
+
+Damage.
+
+Resistance.
+
+Incoming damage calculation.
+
+Death when health reaches zero.
+
+Rules
+
+Player health is always visible.
+
+Enemy health is displayed when appropriate.
+
+Equipment and abilities may modify health and resistance.
+
+Player death causes stage failure.
+
+41. Save System
+
+Player information is managed through two storage layers.
+
+Local Storage
+
+Stores information required for fast local access and gameplay.
+
+Cloud Storage
+
+Stores the primary account and progression information so players can restore their progress on other devices.
+
+Saved Information
+
+Player ID.
+
+Current stage.
+
+Completed stages.
+
+Scores.
+
+Gems and Coins.
+
+Weapons.
+
+Equipment.
+
+Upgrades.
+
+Inventory.
+
+Crafting materials.
+
+Abilities.
+
+Missions.
+
+Records.
+
+Achievements.
+
+Discovered areas.
+
+Opened ruins.
+
+Custom settings.
+
+The synchronization system must prevent data conflicts and unintended overwrites.
+
+42. Account and Google Sign-In
+
+Features:
+
+Account registration.
+
+Google Sign-In.
+
+Unique player identification.
+
+Account recovery.
+
+Server-side progression storage.
+
+Cross-device account access.
+
+Recovery of settings and equipment.
+
+Important information must be stored securely.
+
+PART THIRTEEN: GAME SETTINGS
+
+43. Control Settings
+
+Players can:
+
+Reposition mobile control buttons.
+
+Swap joystick and fire button positions.
+
+Change button sizes.
+
+Adjust button opacity.
+
+Select touch-to-move mode.
+
+Adjust movement sensitivity.
+
+Restore default settings.
+
+44. Targeting Settings
+
+Nearest Enemy.
+
+Strongest Enemy.
+
+Highest Threat.
+
+45. Graphics Settings
+
+Visual effects quality.
+
+Rendering intensity.
+
+Shadow quality.
+
+Performance settings based on device hardware.
+
+Core gameplay content and mechanics remain identical across devices.
+
+46. Audio Settings
+
+Background music volume.
+
+Weapon sound volume.
+
+Environmental sound volume.
+
+Interface sound volume.
+
+Independent audio controls.
+
+PART FOURTEEN: CROSS-PLATFORM SUPPORT
+
+47. Multi-Platform Design
+
+The game uses landscape orientation across all platforms.
+
+Target platforms:
+
+Windows.
+
+Android.
+
+iOS.
+
+Compatibility Rules
+
+All core content remains identical.
+
+Images must never be stretched.
+
+UI adapts to different display dimensions.
+
+Controls adapt to the input device.
+
+Camera provides suitable visibility.
+
+Cloud saves allow progression to continue across devices.
+
+Graphics performance adapts to available hardware.
+
+No essential gameplay feature should be removed because of the target device.
+
+PART FIFTEEN: TECHNICAL ARCHITECTURE AND SECURITY
+
+48. Modular Architecture
+
+Game systems must remain independent and expandable.
+
+Main modules:
+
+Game Core
+
+Game execution.
+
+Timing.
+
+Global game state.
+
+Player System
+
+Movement.
+
+Health.
+
+Attributes.
+
+Animation.
+
+Combat System
+
+Targeting.
+
+Shooting.
+
+Damage calculation.
+
+Enemy System
+
+Enemy generation.
+
+AI.
+
+Attacks.
+
+Health management.
+
+Weapon System
+
+Weapons.
+
+Magazines.
+
+Ammunition.
+
+Upgrades.
+
+Equipment System
+
+Clothing and armor.
+
+Inventory.
+
+Equipment fusion.
+
+Set bonuses.
+
+World System
+
+World generation.
+
+Chunk management.
+
+Biomes.
+
+Ruins.
+
+Dynamic events.
+
+Stage System
+
+Enemy waves.
+
+Objectives.
+
+Timer.
+
+Bosses.
+
+Economy System
+
+Gems.
+
+Coins.
+
+Score.
+
+Rewards.
+
+Store.
+
+Mission System
+
+Daily missions.
+
+Weekly missions.
+
+Monthly missions.
+
+UI System
+
+Combat interface.
+
+Map.
+
+Store.
+
+Inventory.
+
+Settings.
+
+Results.
+
+Online Services
+
+Player accounts.
+
+Cloud saves.
+
+Leaderboards.
+
+Data validation.
+
+Data and Logic Separation
+
+Enemy, weapon, equipment, stage, package, and reward configurations must be maintained in independent data structures.
+
+Adding new content must not require rewriting the core systems.
+
+49. Security and Anti-Cheat
+
+Server-side score validation.
+
+Protection against direct currency modification.
+
+Purchase validation.
+
+Secure reward registration.
+
+Protection against fabricated results.
+
+Account information security.
+
+Prevention of duplicate or invalid item consumption.
+
+Equipment fusion validation.
+
+Validation of competitive stage times and results.
+
+Sensitive information and important competitive results must not rely solely on code running on the player's device.
+
+PART SIXTEEN: CORE GAMEPLAY LOOP
+
+50. Gameplay Cycle
+
+Player signs in.
+
+Player reviews character status.
+
+Player manages weapons and equipment.
+
+Player checks active missions.
+
+Player enters the game world.
+
+Player enters the current mission sector.
+
+Player moves using the selected control mode.
+
+Enemies are automatically detected.
+
+Automatic targeting and manual shooting are combined.
+
+Player collects Coins, Gems, and Score.
+
+Enemies and the Boss are defeated.
+
+The stage is completed before the timer expires.
+
+Rewards are granted.
+
+New areas and hidden ruins are discovered.
+
+Keys and treasures are collected.
+
+Player visits the store and inventory.
+
+Weapons and equipment are upgraded.
+
+Duplicate items are fused.
+
+Missions are completed.
+
+Records are registered and compared with other players.
+
+Player enters the next stage with stronger enemies.
+
+PART SEVENTEEN: FUTURE EXPANSION
+
+51. Expandable Features
+
+The architecture must support additional features such as:
+
+New stages and regions.
+
+New enemies and Bosses.
+
+New weapons and equipment.
+
+Exclusive equipment sets.
+
+New abilities.
+
+Seasonal events.
+
+Special missions.
+
+Achievements.
+
+Seasonal competitive systems.
+
+New packages.
+
+New ruins and treasures.
+
+Social features.
+
+Global events.
+
+These features are included in the design vision, while their implementation schedule can be determined according to development priorities.
+
+52. Final Project Vision
+
+Create a high-quality 2D military action and survival game featuring an infinite world, professional graphics, hybrid combat, automatic targeting, manual shooting, customizable controls, timed stages, intelligent enemies, powerful Bosses, hidden ruins, rare keys, special treasures, advanced weapons, five military equipment slots, equipment sets, item fusion, a three-currency economy, daily and periodic missions, special abilities, dynamic world events, cloud saving, and global leaderboards.
+
+The game must be built using a secure, optimized, modular, and expandable architecture so that new content and features can be introduced without rebuilding its core systems.
